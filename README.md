@@ -1,48 +1,61 @@
 <div align="center">
 
-# Gaurav Kaushal
+<img src="assets/banner.svg" width="100%" alt="Gaurav Kaushal — full-stack engineer building AI products that are tested, secure and honest about what they know. B.Tech CSE (AI & ML), KIET, class of 2028. Open to internships and fresher roles."/>
 
-**Full-stack engineer building AI products that are tested, secure and honest about what they know.**
+<br/>
 
-TypeScript · Python · Next.js · FastAPI · PostgreSQL/PostGIS · LLM tooling
-
-<a href="https://linkedin.com/in/gauravkkaushal"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-<a href="mailto:gaurav457th@gmail.com"><img src="https://img.shields.io/badge/Email-gaurav457th%40gmail.com-D14836?style=flat-square&logo=gmail&logoColor=white" alt="Email"/></a>
-<a href="https://drive.google.com/file/d/1Bsx_AEY7ZzFyLRcWoPC-eVlvDu9doAfZ/view?usp=sharing"><img src="https://img.shields.io/badge/Resume-PDF-444?style=flat-square&logo=googledrive&logoColor=white" alt="Resume"/></a>
+<a href="https://linkedin.com/in/gauravkkaushal"><img src="https://img.shields.io/badge/LinkedIn-121419?style=for-the-badge&logo=linkedin&logoColor=FF8A3D" alt="LinkedIn"/></a>
+<a href="mailto:gaurav457th@gmail.com"><img src="https://img.shields.io/badge/gaurav457th@gmail.com-121419?style=for-the-badge&logo=gmail&logoColor=FF8A3D" alt="Email"/></a>
+<a href="https://drive.google.com/file/d/1Bsx_AEY7ZzFyLRcWoPC-eVlvDu9doAfZ/view?usp=sharing"><img src="https://img.shields.io/badge/Resume-121419?style=for-the-badge&logo=googledrive&logoColor=FF8A3D" alt="Resume (PDF)"/></a>
+<a href="https://civiclens-vbuo.onrender.com"><img src="https://img.shields.io/badge/Live_demo-CivicLens-121419?style=for-the-badge&logo=render&logoColor=FF8A3D&labelColor=121419&color=1c1f26" alt="CivicLens live demo"/></a>
 
 </div>
 
-## Featured projects
-
-### [CivicLens](https://github.com/Gauravkkaushal/CivicLens) · [live demo](https://civiclens-vbuo.onrender.com)
-Test a shop location before signing the lease. Describe any local business, pick a place in India, and 10,000 synthetic customers built from official census, consumption and wealth data choose between you, your real competitors and not buying at all.
-`FastAPI` `NumPy/SciPy` `PostgreSQL + PostGIS` `Next.js` `MapLibre + deck.gl` `Playwright`
-<br/>150+ backend tests against a real PostGIS database, end-to-end browser journeys in CI, revocable sessions and rate-limited auth.
-
-### [codebase-tutor](https://github.com/Gauravkkaushal/codebase-tutor)
-An AI agent skill for understanding unfamiliar codebases. A deterministic engine indexes the repo with Tree-sitter into SQLite, and every explanation the agent gives is tied to exact, hash-checked source lines. Interactive reports in English, Hindi and Hinglish. Works in Claude Code, Codex, Antigravity and OpenCode.
-`Python` `Tree-sitter` `SQLite` `JavaScript` `npm`
-<br/>Tested on Linux, macOS and Windows; Python, JS/TS, Go and Java analysis.
-
-### [NetraShield](https://github.com/Gauravkkaushal/Browser-s-Agent)
-A browser agent that acts inside Chrome while personal data stays on the device: on-device PII redaction with checksum validation, OCR-verified screenshot masking, face and QR blurring, and a deterministic policy engine that asks a human before anything is sent. Team project for Smart India Hackathon problem 26171 (ISRO).
-`Chrome MV3` `TypeScript` `ONNX Runtime Web` `Tesseract` `FastAPI`
-<br/>390+ tests and architectural gates enforced in CI.
-
-### [CreatorFlow](https://github.com/Gauravkkaushal/CreatorFlow)
-An AI workspace for YouTube creators: reads the comments on your latest videos, ranks what viewers are asking for, and carries the winning idea through titles, scripts, scheduling and repurposing.
-`Next.js 16` `TypeScript` `Gemini` `MongoDB` `Auth.js` `Docker`
-<br/>Validated and rate-limited API, cached YouTube quota, CodeQL, and a Dockerized production build.
-
-<details>
-<summary><b>More</b></summary>
 <br/>
 
-- [hinglish-shorts-pipeline](https://github.com/Gauravkkaushal/hinglish-shorts-pipeline) — automated Hinglish Shorts: clipping, captions, QA gate and licence checks (Python)
-- [Cloudflare_R2](https://github.com/Gauravkkaushal/Cloudflare_R2) — direct-to-R2 uploads with Firebase Auth and presigned URLs
-- [Contact_Management_System](https://github.com/Gauravkkaushal/Contact_Management_System) — Spring Boot CRUD with layered architecture
+I build products end to end, from the database to the pixels, and I like the unglamorous parts that make software trustworthy: tests that run against real services, validation on every route, rate limits on anything that costs money, and AI output that is checked before anyone sees it.
+
+**Looking for:** internships and fresher roles in frontend, full-stack or backend. On-site, hybrid or remote in India; remote abroad.
+
+## Featured work
+
+<p align="center">
+  <a href="https://github.com/Gauravkkaushal/CivicLens"><img src="assets/cards/civiclens.svg" width="49%" alt="CivicLens — test a shop location before signing the lease. 10,000 synthetic customers built from census and spending data choose between you, real competitors, or nobody. FastAPI, PostGIS, Next.js, deck.gl."/></a>
+  <a href="https://github.com/Gauravkkaushal/codebase-tutor"><img src="assets/cards/codebase-tutor.svg" width="49%" alt="codebase-tutor — an AI agent skill that explains unfamiliar codebases; every explanation is tied to hash-checked source lines. Python, Tree-sitter, SQLite."/></a>
+</p>
+<p align="center">
+  <a href="https://github.com/Gauravkkaushal/Browser-s-Agent"><img src="assets/cards/netrashield.svg" width="49%" alt="NetraShield — a Chrome agent that keeps personal data on the device: on-device PII redaction, OCR-verified masking and human approval for risky steps. Smart India Hackathon, ISRO problem 26171."/></a>
+  <a href="https://github.com/Gauravkkaushal/CreatorFlow"><img src="assets/cards/creatorflow.svg" width="49%" alt="CreatorFlow — an AI workspace for YouTube creators that ranks what viewers ask for in comments and carries the idea to a script. Next.js, Gemini, MongoDB."/></a>
+</p>
+
+<details>
+<summary><b>More repositories</b></summary>
+<br/>
+
+| | |
+|---|---|
+| [hinglish-shorts-pipeline](https://github.com/Gauravkkaushal/hinglish-shorts-pipeline) | Automated Hinglish Shorts: clipping, captions, a QA gate and licence checks · Python |
+| [Cloudflare_R2](https://github.com/Gauravkkaushal/Cloudflare_R2) | Direct-to-R2 uploads with Firebase Auth and presigned URLs |
+| [Contact_Management_System](https://github.com/Gauravkkaushal/Contact_Management_System) | Spring Boot CRUD with a layered architecture · Java |
 
 </details>
+
+## Activity
+
+<img src="https://raw.githubusercontent.com/Gauravkkaushal/Gauravkkaushal/output/stats.svg" width="100%" alt="GitHub activity over the last 12 months: contributions, commits, merged pull requests, active days, public repositories, weekly contributions and top languages."/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gauravkkaushal/Gauravkkaushal/output/snake-dark.svg"/>
+  <img src="https://raw.githubusercontent.com/Gauravkkaushal/Gauravkkaushal/output/snake-light.svg" width="100%" alt="A snake eating the contribution graph"/>
+</picture>
+
+<sub>Both images are redrawn every day by <a href=".github/workflows/profile.yml">a workflow in this repo</a>.</sub>
+
+## Toolbox
+
+<a href="#toolbox"><img src="https://skillicons.dev/icons?i=ts,js,py,cpp,java,react,nextjs,tailwind,nodejs,express,fastapi,spring,postgres,mongodb,sqlite,docker,githubactions,aws,vercel,linux&perline=10&theme=dark" alt="TypeScript, JavaScript, Python, C++, Java, React, Next.js, Tailwind CSS, Node.js, Express, FastAPI, Spring, PostgreSQL, MongoDB, SQLite, Docker, GitHub Actions, AWS, Vercel, Linux"/></a>
+
+Also: PostGIS, NumPy / SciPy, MapLibre + deck.gl, TanStack Query, Auth.js, Gemini and OpenAI-compatible APIs, ONNX Runtime, Tesseract, Tree-sitter, Playwright, Render. Practising data structures and algorithms in C++ on LeetCode.
 
 ## How I build
 
@@ -50,13 +63,6 @@ An AI workspace for YouTube creators: reads the comments on your latest videos, 
 - **Security by default.** Input validation on every route, rate limits on anything that costs money, least-privilege containers, dependency audits in CI.
 - **Automated checks.** Every featured repository runs linting, tests, CodeQL and Dependabot on each push.
 
-## Toolbox
+<br/>
 
-**Languages** TypeScript, JavaScript, Python, C++, Java, SQL
-<br/>**Frontend** React, Next.js, Tailwind CSS, TanStack Query, MapLibre / deck.gl
-<br/>**Backend** FastAPI, Node.js / Express, Spring Boot, Auth.js
-<br/>**Data** PostgreSQL + PostGIS, MongoDB, SQLite, NumPy / SciPy
-<br/>**AI** Gemini and OpenAI-compatible APIs, prompt-injection defences, ONNX Runtime, Tesseract, Tree-sitter
-<br/>**Delivery** Docker, GitHub Actions, AWS (EC2, VPC), Render, Vercel
-
-Practising data structures and algorithms in C++ on LeetCode.
+<div align="center"><sub>The banner and cards are drawn by <a href="scripts/build_assets.py">scripts/build_assets.py</a>. Reach me at <a href="mailto:gaurav457th@gmail.com">gaurav457th@gmail.com</a>.</sub></div>
