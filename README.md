@@ -6,7 +6,7 @@
 
 <a href="https://linkedin.com/in/gauravkkaushal"><img src="https://img.shields.io/badge/LinkedIn-121419?style=for-the-badge&logo=linkedin&logoColor=FF8A3D" alt="LinkedIn"/></a>
 <a href="mailto:gaurav457th@gmail.com"><img src="https://img.shields.io/badge/gaurav457th@gmail.com-121419?style=for-the-badge&logo=gmail&logoColor=FF8A3D" alt="Email"/></a>
-<a href="https://drive.google.com/file/d/1Bsx_AEY7ZzFyLRcWoPC-eVlvDu9doAfZ/view?usp=sharing"><img src="https://img.shields.io/badge/Resume-121419?style=for-the-badge&logo=googledrive&logoColor=FF8A3D" alt="Resume (PDF)"/></a>
+<a href="https://drive.google.com/file/d/19Mg1aLaBSyCFmJJuKqAkFv5laj12Oi_z/view?usp=sharing"><img src="https://img.shields.io/badge/Resume-121419?style=for-the-badge&logo=googledrive&logoColor=FF8A3D" alt="Resume (PDF)"/></a>
 <a href="https://civiclens-vbuo.onrender.com"><img src="https://img.shields.io/badge/Live_demo-CivicLens-121419?style=for-the-badge&logo=render&logoColor=FF8A3D&labelColor=121419&color=1c1f26" alt="CivicLens live demo"/></a>
 
 </div>
