@@ -1,6 +1,7 @@
 name: profile
 
-# Redraws the activity card and the contribution snake once a day and
+# Redraws the activity card, the contribution snake and the pull request
+# status badges once a day and
 # publishes them to the `output` branch, which the README links to.
 
 on:
@@ -46,6 +47,16 @@ jobs:
           outputs: |
             dist/snake-dark.svg?color_snake=#ff8a3d&color_dots=#161b22,#4a2a14,#7a3f17,#c2621f,#ff8a3d&color_dot_border=#0d1117
             dist/snake-light.svg?color_snake=#e8590c&color_dots=#ebedf0,#ffd8b5,#ffb072,#ff8a3d,#e8590c
+
+      # Drawn here because shields.io's own GitHub badge sometimes shows "invalid".
+      - name: Pull request badges
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for pr in kiwix/kiwix-js/1628 fossasia/scrum_helper/1076 processing/p5.js/9494 HarshDubey23/SELLABLE/184; do
+            state=$(gh api "repos/${pr%/*}/pulls/${pr##*/}" --jq 'if .merged then "merged-8250df" elif .state == "open" then "open-2da44e" else "closed-cf222e" end')
+            curl -sSf --retry 5 -o "dist/pr-${pr##*/}.svg" "https://img.shields.io/badge/$state?style=flat-square"
+          done
 
       - name: Publish to the output branch
         uses: crazy-max/ghaction-github-pages@v5

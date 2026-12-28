@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import base64
 import io
-import math
 import random
 from pathlib import Path
 
@@ -32,22 +31,16 @@ def svg(w: int, h: int, body: str, style: str = "", label: str = "") -> str:
             f'viewBox="0 0 {w} {h}" role="img" fill="none">{title}{css}{body}</svg>\n')
 
 
-def hexagon(cx: float, cy: float, r: float) -> str:
-    pts = []
-    for i in range(6):
-        a = math.radians(60 * i - 30)
-        pts.append(f"{cx + r * math.cos(a):.1f},{cy + r * math.sin(a):.1f}")
-    return " ".join(pts)
-
-
 # ---------------------------------------------------------------- banner
 
 PHRASES = [
-    "a market simulator with 10k synthetic buyers",
-    "a browser agent that keeps PII on-device",
-    "a tutor that explains any codebase",
-    "a YouTube studio that reads every comment",
+    "suffix byte ranges in Kiwix JS",
+    "missing PRs in FOSSASIA Scrum Helper",
+    "createCheckbox() in p5.js",
 ]
+
+# upstream repos drawn on the right: name, colour, dots on the branch
+BRANCHES = [("kiwix-js", SAFFRON, 3), ("scrum_helper", TEAL, 2), ("p5.js", GREEN, 2)]
 
 
 def banner() -> str:
@@ -71,15 +64,15 @@ def banner() -> str:
 
     # name + line
     p.append(text("Gaurav Kaushal", "display", 92, 52, 168, TEXT, tracking=-1.5))
-    for i, line in enumerate(wrap("Full-stack engineer building AI products that are tested, "
-                                  "secure and honest about what they know.", "sans", 26, 650)):
+    for i, line in enumerate(["Open-source contributor and GSoC 2027 applicant.",
+                              "I find bugs, reproduce them and fix them with tests."]):
         p.append(text(line, "sans", 26, 56, 218 + i * 34, "#C9C5BC"))
 
     # cycling prompt
     y = 312
     p.append(text("$", "mono-medium", 20, 56, y, SAFFRON))
-    p.append(text("built", "mono", 20, 80, y, MUTED))
-    x0 = 80 + width("built ", "mono", 20)
+    p.append(text("fix:", "mono", 20, 80, y, MUTED))
+    x0 = 80 + width("fix: ", "mono", 20)
     n = len(PHRASES)
     for i, phrase in enumerate(PHRASES):
         w = width(phrase, "mono", 20)
@@ -96,62 +89,35 @@ def banner() -> str:
                  f'<animate attributeName="opacity" dur="18s" repeatCount="indefinite" calcMode="discrete" '
                  f'keyTimes="0;{a:.3f};{a+0.245:.3f}" values="0;.9;0"/></rect>')
 
-    # hex catchment on the right (a nod to CivicLens' map)
-    rnd = random.Random(7)
-    cx, cy, R, r = 985, 185, 138, 15
-    hexes, pulses = [], []
-    dx, dy = math.sqrt(3) * r, 1.5 * r
-    row = 0
-    yy = cy - R
-    while yy <= cy + R:
-        off = dx / 2 if row % 2 else 0
-        xx = cx - R - dx + off
-        while xx <= cx + R + dx:
-            if math.hypot(xx - cx, yy - cy) < R:
-                pts = hexagon(xx, yy, r - 1.5)
-                hexes.append(f'<polygon points="{pts}" stroke="{LINE}" stroke-width="1.2"/>')
-                if rnd.random() < 0.22:
-                    delay = rnd.uniform(0, 6)
-                    pulses.append(f'<polygon class="h" style="animation-delay:-{delay:.1f}s" '
-                                  f'points="{pts}" fill="{SAFFRON}"/>')
-            xx += dx
-        yy += dy
-        row += 1
-    p.append(f'<circle cx="{cx}" cy="{cy}" r="{R+8}" stroke="{LINE}" stroke-dasharray="3 6"/>')
-    p.extend(hexes)
-    p.extend(pulses)
-
-    # pins: you (teal) and two competitors (saffron)
-    pins = [(cx, cy + 10, TEAL, 70), (cx - 62, cy - 4, SAFFRON, 44), (cx + 54, cy + 42, SAFFRON, 52)]
-    for px, py, col, hgt in pins:
-        p.append(f'<line x1="{px}" y1="{py}" x2="{px}" y2="{py-hgt}" stroke="{col}" stroke-width="4" stroke-linecap="round"/>')
-        p.append(f'<circle cx="{px}" cy="{py}" r="8" fill="{col}" stroke="{BG}" stroke-width="3"/>')
-
-    # customers walking to a pin
-    for k in range(7):
-        ang = rnd.uniform(0, 2 * math.pi)
-        sx, sy = cx + (R - 10) * math.cos(ang), cy + (R - 10) * math.sin(ang)
-        tx, ty, col, _ = pins[k % 3]
-        dur = rnd.uniform(4.5, 7)
-        p.append(f'<circle r="3.2" fill="{col}" opacity=".9">'
-                 f'<animateMotion dur="{dur:.1f}s" begin="-{rnd.uniform(0, dur):.1f}s" repeatCount="indefinite" '
-                 f'path="M{sx:.1f},{sy:.1f} Q{(sx+tx)/2 + rnd.uniform(-30,30):.1f},{(sy+ty)/2 + rnd.uniform(-30,30):.1f} {tx},{ty}"/>'
-                 f'<animate attributeName="opacity" dur="{dur:.1f}s" repeatCount="indefinite" values="0;.9;.9;0" keyTimes="0;.1;.85;1"/>'
-                 '</circle>')
+    # one fix branch per upstream repo, dashed where it heads back to main
+    x1, x2 = 800, 1144
+    for i, (repo, col, commits) in enumerate(BRANCHES):
+        my = 128 + i * 88
+        by = my - 40
+        out = f"M{x1+36},{my} C{x1+66},{my} {x1+56},{by} {x1+92},{by} L{x2-96},{by}"
+        back = f"C{x2-60},{by} {x2-70},{my} {x2-40},{my}"
+        p.append(f'<line x1="{x1}" y1="{my}" x2="{x2}" y2="{my}" stroke="{DIM}" stroke-width="3" stroke-linecap="round"/>')
+        for cx in (x1 + 8, x1 + 36, x2 - 40, x2 - 8):
+            p.append(f'<circle cx="{cx}" cy="{my}" r="6" fill="{BG}" stroke="{DIM}" stroke-width="3"/>')
+        p.append(f'<path d="{out}" stroke="{col}" stroke-width="3"/>')
+        p.append(f'<path d="M{x2-96},{by} {back}" stroke="{col}" stroke-width="3" stroke-dasharray="5 6"/>')
+        for k in range(commits):
+            p.append(f'<circle cx="{x1 + 104 + k*36}" cy="{by}" r="6.5" fill="{col}" stroke="{BG}" stroke-width="3"/>')
+        p.append(text(repo, "mono", 15, (x1 + x2) / 2, my - 12, MUTED, anchor="middle"))
+        p.append(f'<circle r="4" fill="{TEXT}"><animateMotion dur="6s" begin="-{i*2}s" '
+                 f'repeatCount="indefinite" path="{out} {back}"/></circle>')
 
     # bottom strip
     p.append(f'<line x1="56" y1="346" x2="{W-56}" y2="346" stroke="{LINE}"/>')
     p.append(text("B.Tech CSE (AI & ML)  ·  KIET  ·  class of 2028", "mono", 15, 56, 374, MUTED))
-    label = "open to internships & fresher roles"
+    label = "GSoC 2027 applicant"
     lw = width(label, "mono", 15)
     p.append(text(label, "mono", 15, W - 56, 374, TEXT, anchor="end"))
     p.append(f'<circle class="live" cx="{W - 56 - lw - 16:.1f}" cy="369" r="5" fill="{GREEN}"/>')
 
-    style = ("@keyframes pulse{0%,100%{opacity:.06}50%{opacity:.5}}"
-             ".h{animation:pulse 5s ease-in-out infinite}"
-             "@keyframes live{0%,100%{opacity:1}50%{opacity:.35}}"
+    style = ("@keyframes live{0%,100%{opacity:1}50%{opacity:.35}}"
              ".live{animation:live 2s ease-in-out infinite}")
-    return svg(W, H, "".join(p), style, "Gaurav Kaushal — full-stack engineer building AI products")
+    return svg(W, H, "".join(p), style, "Gaurav Kaushal — open-source contributor and GSoC 2027 applicant")
 
 
 # ---------------------------------------------------------------- cards
@@ -315,12 +281,12 @@ def main() -> None:
 
     cards = {
         "civiclens": card(
-            "CivicLens", "live demo",
+            "CivicLens", "team project",
             "Test a shop location before signing the lease. 10,000 synthetic customers built from "
             "census and spending data choose between you, real competitors, or nobody.",
             "152 backend tests on real PostGIS · e2e journeys in CI",
             ["FastAPI", "PostGIS", "Next.js", "deck.gl", "NumPy"],
-            photo("civiclens-live.jpg", (240, 110, 1060, 470)), tag_dot=GREEN),
+            photo("civiclens-live.jpg", (240, 110, 1060, 470))),
         "codebase-tutor": card(
             "codebase-tutor", "agent skill",
             "An agent skill that explains unfamiliar codebases. A Tree-sitter engine indexes the repo "
