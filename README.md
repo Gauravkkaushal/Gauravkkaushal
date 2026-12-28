@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" width="100%" alt="Gaurav Kaushal — open-source contributor and GSoC 2027 applicant. I find bugs, reproduce them and fix them with tests. B.Tech CSE (AI & ML), KIET, class of 2028."/>
+<img src="assets/banner.svg" width="100%" alt="Gaurav Kaushal — open-source contributor. I find bugs, reproduce them and fix them with tests. B.Tech CSE (AI & ML), KIET, class of 2028."/>
 
 <br/>
 
@@ -13,27 +13,16 @@
 
 <br/>
 
-I'm a CSE (AI & ML) student at KIET, class of 2028, and I'm applying to **Google Summer of Code 2027**. I look for bugs in open-source JavaScript tools, discuss them with the maintainers, and send small, tested pull requests.
+I'm an **open-source contributor** and a CSE (AI & ML) student at KIET, class of 2028. I look for bugs in open-source tools, discuss them with the maintainers, and send small, tested pull requests.
 
-## Open source
-
-| Project | What was wrong | Pull request |
-|---|---|---|
-| **[Kiwix JS](https://github.com/kiwix/kiwix-js)**<br/>offline Wikipedia reader | A request for the last bytes of a file crashed the Service Worker handler and never finished. | [#1628](https://github.com/kiwix/kiwix-js/pull/1628)<br/><img src="https://raw.githubusercontent.com/Gauravkkaushal/Gauravkkaushal/output/pr-1628.svg" alt="Current status of the Kiwix JS pull request"/> |
-| **[FOSSASIA Scrum Helper](https://github.com/fossasia/scrum_helper)**<br/>scrum report extension | A pull request opened yesterday vanished from the report if anyone touched it today. | [#1076](https://github.com/fossasia/scrum_helper/pull/1076)<br/><img src="https://raw.githubusercontent.com/Gauravkkaushal/Gauravkkaushal/output/pr-1076.svg" alt="Current status of the Scrum Helper pull request"/> |
-| **[p5.js](https://github.com/processing/p5.js)**<br/>creative coding library | `createCheckbox()` overwrote the sketch's own `value` property. | [#9494](https://github.com/processing/p5.js/pull/9494)<br/><img src="https://raw.githubusercontent.com/Gauravkkaushal/Gauravkkaushal/output/pr-9494.svg" alt="Current status of the p5.js pull request"/> |
-| **[SELLABLE](https://github.com/HarshDubey23/SELLABLE)**<br/>a teammate's MCP server | A command mixed a message into its JSON output, so scripts could not parse it. | [#184](https://github.com/HarshDubey23/SELLABLE/pull/184)<br/><img src="https://raw.githubusercontent.com/Gauravkkaushal/Gauravkkaushal/output/pr-184.svg" alt="Current status of the SELLABLE pull request"/> |
-
-I also reported two Kiwix JS search bugs where late results make you open the wrong article: [#1647](https://github.com/kiwix/kiwix-js/issues/1647), which the maintainer reproduced and assigned to me, and [#1662](https://github.com/kiwix/kiwix-js/issues/1662).
-
-**How I contribute**
+## How I contribute
 
 - **Reproduce first.** My reports give the exact steps, what should happen and what happens instead.
-- **Prove the fix.** Each of these pull requests adds a regression test that fails without the change.
+- **Prove the fix.** A fix comes with a regression test that fails without it.
 - **Respect the maintainer's time.** Small diffs, one problem at a time, and I wait for a go-ahead when a project asks for it.
 - **Say when AI helped.** I use AI tools, disclose it in the pull request, and check the result myself.
 
-<sub>[All my pull requests to other projects](https://github.com/search?type=pullrequests&q=is%3Apr+author%3AGauravkkaushal+-user%3AGauravkkaushal) · [all my issues](https://github.com/search?type=issues&q=is%3Aissue+author%3AGauravkkaushal)</sub>
+<sub>[My pull requests to other projects](https://github.com/search?type=pullrequests&q=is%3Apr+author%3AGauravkkaushal+-user%3AGauravkkaushal)</sub>
 
 ## Projects
 
