@@ -34,13 +34,13 @@ def svg(w: int, h: int, body: str, style: str = "", label: str = "") -> str:
 # ---------------------------------------------------------------- banner
 
 PHRASES = [
-    "suffix byte ranges in Kiwix JS",
-    "missing PRs in FOSSASIA Scrum Helper",
-    "createCheckbox() in p5.js",
+    "reproduce the bug",
+    "add a regression test",
+    "send a small pull request",
 ]
 
-# upstream repos drawn on the right: name, colour, dots on the branch
-BRANCHES = [("kiwix-js", SAFFRON, 3), ("scrum_helper", TEAL, 2), ("p5.js", GREEN, 2)]
+# fix branches drawn on the right: colour, dots on the branch
+BRANCHES = [(SAFFRON, 3), (TEAL, 2), (GREEN, 2)]
 
 
 def banner() -> str:
@@ -64,15 +64,13 @@ def banner() -> str:
 
     # name + line
     p.append(text("Gaurav Kaushal", "display", 92, 52, 168, TEXT, tracking=-1.5))
-    for i, line in enumerate(["Open-source contributor and GSoC 2027 applicant.",
-                              "I find bugs, reproduce them and fix them with tests."]):
-        p.append(text(line, "sans", 26, 56, 218 + i * 34, "#C9C5BC"))
+    p.append(text("Open-source contributor", "sans-semibold", 30, 56, 220, SAFFRON))
+    p.append(text("I find bugs, reproduce them and fix them with tests.", "sans", 26, 56, 258, "#C9C5BC"))
 
     # cycling prompt
     y = 312
     p.append(text("$", "mono-medium", 20, 56, y, SAFFRON))
-    p.append(text("fix:", "mono", 20, 80, y, MUTED))
-    x0 = 80 + width("fix: ", "mono", 20)
+    x0 = 80
     n = len(PHRASES)
     for i, phrase in enumerate(PHRASES):
         w = width(phrase, "mono", 20)
@@ -89,9 +87,9 @@ def banner() -> str:
                  f'<animate attributeName="opacity" dur="18s" repeatCount="indefinite" calcMode="discrete" '
                  f'keyTimes="0;{a:.3f};{a+0.245:.3f}" values="0;.9;0"/></rect>')
 
-    # one fix branch per upstream repo, dashed where it heads back to main
+    # fix branches, dashed where they head back to main
     x1, x2 = 800, 1144
-    for i, (repo, col, commits) in enumerate(BRANCHES):
+    for i, (col, dots) in enumerate(BRANCHES):
         my = 128 + i * 88
         by = my - 40
         out = f"M{x1+36},{my} C{x1+66},{my} {x1+56},{by} {x1+92},{by} L{x2-96},{by}"
@@ -101,23 +99,16 @@ def banner() -> str:
             p.append(f'<circle cx="{cx}" cy="{my}" r="6" fill="{BG}" stroke="{DIM}" stroke-width="3"/>')
         p.append(f'<path d="{out}" stroke="{col}" stroke-width="3"/>')
         p.append(f'<path d="M{x2-96},{by} {back}" stroke="{col}" stroke-width="3" stroke-dasharray="5 6"/>')
-        for k in range(commits):
+        for k in range(dots):
             p.append(f'<circle cx="{x1 + 104 + k*36}" cy="{by}" r="6.5" fill="{col}" stroke="{BG}" stroke-width="3"/>')
-        p.append(text(repo, "mono", 15, (x1 + x2) / 2, my - 12, MUTED, anchor="middle"))
         p.append(f'<circle r="4" fill="{TEXT}"><animateMotion dur="6s" begin="-{i*2}s" '
                  f'repeatCount="indefinite" path="{out} {back}"/></circle>')
 
     # bottom strip
     p.append(f'<line x1="56" y1="346" x2="{W-56}" y2="346" stroke="{LINE}"/>')
     p.append(text("B.Tech CSE (AI & ML)  ·  KIET  ·  class of 2028", "mono", 15, 56, 374, MUTED))
-    label = "GSoC 2027 applicant"
-    lw = width(label, "mono", 15)
-    p.append(text(label, "mono", 15, W - 56, 374, TEXT, anchor="end"))
-    p.append(f'<circle class="live" cx="{W - 56 - lw - 16:.1f}" cy="369" r="5" fill="{GREEN}"/>')
 
-    style = ("@keyframes live{0%,100%{opacity:1}50%{opacity:.35}}"
-             ".live{animation:live 2s ease-in-out infinite}")
-    return svg(W, H, "".join(p), style, "Gaurav Kaushal — open-source contributor and GSoC 2027 applicant")
+    return svg(W, H, "".join(p), label="Gaurav Kaushal — open-source contributor")
 
 
 # ---------------------------------------------------------------- cards
